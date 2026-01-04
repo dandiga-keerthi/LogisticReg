@@ -1,5 +1,4 @@
 import streamlit as st
-import seaborn as sns
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -26,9 +25,12 @@ st.markdown("""
     </p>
 </div>
 """, unsafe_allow_html=True)
+import pandas as pd
+
 @st.cache_data
 def load_data():
-    return sns.load_dataset("tips")
+    return pd.read_csv("tips.csv")
+
 
 df = load_data()
 df["big_tip"] = (df["tip"] >= 3).astype(int)
